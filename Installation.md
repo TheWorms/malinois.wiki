@@ -59,10 +59,13 @@ Général), chiffrée si elle contient les secrets : voir [Sécurité et sauvega
 
 ```bash
 git pull
-docker compose up -d --build
+docker compose build --pull
+docker compose up -d
 ```
 
-Vos données restent dans les volumes. La planification de la collecte est recréée au démarrage d'après
+`--pull` fait reprendre la dernière image de base (Python et Debian) : c'est ainsi que les correctifs de
+sécurité du système arrivent dans le conteneur, qui ne se met jamais à jour tout seul. Vos données restent
+dans les volumes. La planification de la collecte est recréée au démarrage d'après
 vos réglages. Si vous utilisez le solveur, ajoutez `--profile solveur` (ou le fichier `.env` ci-dessus) :
 recréé avec Malinois, il en retrouve le réseau.
 
