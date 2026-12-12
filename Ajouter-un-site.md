@@ -7,16 +7,24 @@ cinq étapes. Rien n'est enregistré avant la dernière.
 
 Tapez l'adresse du tracker, ou son nom s'il fait partie des trackers connus (une quarantaine) : la
 connexion et les statistiques sont alors préréglées. Malinois vérifie que le site répond (une visite de
-la page d'accueil, sans connexion).
+la page d'accueil, sans connexion). Elle cherche aussi si le site a une **API** à quelques adresses
+connues, sans rien envoyer de secret : si elle en trouve une, la connexion par clé d'API est proposée.
 
 Si vous utilisez des [proxys ou un VPN](Proxys-et-VPN), choisissez dès cette étape par lequel le site
 doit passer : la vérification et le test passent déjà par lui.
 
 ## 2. La connexion
 
-Deux méthodes :
+Trois méthodes :
 
 - **Identifiant et mot de passe** : Malinois remplit le formulaire de connexion du site, comme vous.
+- **Clé d'API** : beaucoup de trackers donnent une clé personnelle dans le profil (souvent « Clé d'API »,
+  « API » ou « Sécurité »). Collez-la, puis **Chercher l'API** : Malinois trouve l'adresse de l'API
+  (UNIT3D, Gazelle `ajax.php`, ou `/api/me` et ses variantes) et la façon d'y présenter la clé, et propose
+  les statistiques parmi les champs de la réponse. Si le site documente une autre adresse, donnez-la dans
+  « Adresse de l'API ». Ni identifiant, ni cookies, ni code 2FA ; la clé reste sur le serveur, n'est
+  jamais réaffichée et n'est envoyée qu'au site lui-même (jamais après une redirection vers une autre
+  adresse).
 - **Cookies de session** : pour les sites à captcha, Cloudflare ou 2FA bloquants. Connectez-vous dans
   votre navigateur (« Se souvenir de moi » coché), puis copiez les cookies :
   `F12 → Réseau → une page du site → Cookies → « Copier tout »` et collez le bloc tel quel. Le JSON de

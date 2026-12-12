@@ -6,8 +6,8 @@ permet de tout modifier. Un test (une seule connexion) vérifie vos changements 
 
 ## Le site
 
-Nom affiché et domaine. Changer de domaine ne fait **pas** suivre le mot de passe, la clé 2FA ni les
-cookies vers la nouvelle adresse : il faut les ressaisir. C'est voulu : un secret ne part jamais vers une
+Nom affiché et domaine. Changer de domaine ne fait **pas** suivre le mot de passe, la clé 2FA, la clé
+d'API ni les cookies vers la nouvelle adresse : il faut les ressaisir. C'est voulu : un secret ne part jamais vers une
 autre destination que celle où il a été saisi.
 
 ## La connexion
@@ -15,6 +15,9 @@ autre destination que celle où il a été saisi.
 - **Identifiant et mot de passe** : le mot de passe reste inchangé si le champ est laissé vide.
 - **Cookies de session** : la page indique la date du dernier import et signale une session probablement
   expirée (la dernière visite a reçu la page de connexion). Recollez alors des cookies récents.
+- **Clé d'API** : la clé enregistrée est gardée si le champ reste vide. **Chercher de nouveau** retrouve
+  l'API si le site l'a changée (avec la clé enregistrée) ; les statistiques déjà choisies sont gardées
+  tant que l'adresse de l'API ne change pas. Passer à une autre méthode retire la clé à l'enregistrement.
 - **2FA** : un interrupteur ; une clé enregistrée est gardée si le champ reste vide ; couper la 2FA retire
   la clé.
 
